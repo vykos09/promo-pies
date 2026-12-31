@@ -1,0 +1,215 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(232, 160, 236, 0.58) 0%, transparent 48%),
+        radial-gradient(circle at 82% 25%, rgba(214, 130, 224, 0.45) 0%, transparent 44%),
+        radial-gradient(circle at 50% 82%, rgba(244, 200, 244, 0.68) 0%, transparent 55%),
+        linear-gradient(165deg, #fff8fe 0%, #f9e2f8 52%, #f1ccf1 100%);
+      font-family: "Poppins", sans-serif;
+    }
+    .safe-stage {
+      position: absolute;
+      left: 125px;
+      top: 295px;
+      width: 650px;
+      height: 940px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+    }
+    .lotus-wrap {
+      width: 84px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lotus-path {
+      fill: none;
+      stroke: #8e1b9e;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+    .headline {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 68px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: #6a0b78;
+      text-align: center;
+      width: 100%;
+    }
+    .headline .word {
+      display: inline-block;
+      margin: 0 7px;
+      opacity: 0;
+    }
+    .subline-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .subline {
+      font-family: "Poppins", sans-serif;
+      font-weight: 500;
+      font-size: 36px;
+      color: #4a0754;
+      text-align: center;
+    }
+    .subline em {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 46px;
+      color: #8e1b9e;
+      margin: 0 5px;
+    }
+    .underline-svg {
+      width: 300px;
+      height: 14px;
+      overflow: visible;
+    }
+    .underline-path {
+      fill: none;
+      stroke: #a832b8;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+    .photo-frame {
+      width: 650px;
+      height: 330px;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(106, 11, 120, 0.22);
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      margin-top: 8px;
+    }
+    .photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div class="safe-stage">
+      <div id="hook-lotus" class="clip lotus-wrap" data-start="0" data-duration="2.5">
+        <svg viewBox="0 0 84 52" width="84" height="52">
+          <path
+            id="lotus-stroke"
+            class="lotus-path"
+            pathLength="100"
+            d="M42 44 C32 34, 32 16, 42 6 C52 16, 52 34, 42 44 M42 44 C26 42, 14 30, 14 18 C26 20, 36 30, 42 44 M42 44 C58 42, 70 30, 70 18 C58 20, 48 30, 42 44"
+          />
+        </svg>
+      </div>
+
+      <div id="hook-headline" class="clip headline" data-start="0.08" data-duration="2.42">
+        <span class="word">EL</span>
+        <span class="word">DESCANSO</span>
+        <span class="word">QUE</span>
+        <span class="word">TUS</span>
+        <span class="word">PIES</span>
+        <span class="word">MERECEN</span>
+      </div>
+
+      <div id="hook-subline" class="clip subline-wrap" data-start="0.45" data-duration="2.05">
+        <div class="subline-inner">
+          <div class="subline">Tu <em>alivio</em> de 40 minutos</div>
+        </div>
+        <svg class="underline-svg" viewBox="0 0 300 14">
+          <path
+            id="hook-underline-path"
+            class="underline-path"
+            pathLength="100"
+            d="M8 10 Q150 2 292 9"
+          />
+        </svg>
+      </div>
+
+      <div id="hook-photo" class="clip photo-frame" data-start="0.3" data-duration="2.2" data-layout-allow-overflow>
+        <img
+          id="hook-photo-img"
+          class="photo-img"
+          src="assets/spa-pies.jpg"
+          alt="Spa de pies con pétalos de rosa y vela"
+        />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to("#lotus-stroke", {
+      strokeDashoffset: 0,
+      autoRound: false,
+      duration: 0.45,
+      ease: "power2.out",
+    }, 0.05);
+
+    tl.fromTo(
+      "#hook-headline .word",
+      { opacity: 0, filter: "blur(8px)" },
+      {
+        opacity: 1,
+        filter: "blur(0px)",
+        duration: 0.16,
+        stagger: 0.065,
+        ease: "power3.out",
+      },
+      0.1,
+    );
+
+    tl.fromTo(
+      "#hook-subline .subline-inner",
+      { opacity: 0, y: 16, filter: "blur(6px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" },
+      0.5,
+    );
+
+    tl.to("#hook-underline-path", {
+      strokeDashoffset: 0,
+      autoRound: false,
+      duration: 0.4,
+      ease: "power2.out",
+    }, 0.65);
+
+    tl.fromTo(
+      "#hook-photo",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.45, ease: "power2.out" },
+      0.32,
+    );
+
+    tl.fromTo(
+      "#hook-photo-img",
+      { scale: 1.1 },
+      { scale: 1.0, duration: 2.1, ease: "power1.out" },
+      0.32,
+    );
+
+    tl.to(
+      ["#hook-headline", "#hook-subline", "#hook-photo", "#hook-lotus"],
+      { opacity: 0, duration: 0.22, ease: "power2.in" },
+      2.26,
+    );
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

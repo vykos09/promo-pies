@@ -1,0 +1,236 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 50%, rgba(206, 108, 222, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 82% 20%, rgba(242, 190, 245, 0.55) 0%, transparent 45%),
+        linear-gradient(155deg, #fff7fe 0%, #f7dcf7 55%, #eec6f0 100%);
+      font-family: "Poppins", sans-serif;
+    }
+    .safe-stage {
+      position: absolute;
+      left: 125px;
+      top: 295px;
+      width: 650px;
+      height: 940px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    .pkg-card-inner {
+      width: 630px;
+      padding: 36px 32px;
+      border-radius: 36px;
+      background: radial-gradient(circle at 30% 20%, #8f1aa3 0%, #580668 75%, #440452 100%);
+      box-shadow: 0 28px 64px rgba(88, 6, 104, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+    }
+    .pkg-label {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+    .pkg-price {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 148px;
+      line-height: 0.95;
+      margin-top: 6px;
+    }
+    .single-pill-inner {
+      width: 630px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #7b138e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: #580668;
+      box-shadow: 0 12px 30px rgba(88, 6, 104, 0.12);
+    }
+    .single-label {
+      font-size: 30px;
+      font-weight: 600;
+    }
+    .single-price {
+      font-family: "Playfair Display", serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #7b138e;
+    }
+    .perks-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 630px;
+    }
+    .perk-inner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(123, 19, 142, 0.22);
+      border-radius: 22px;
+      padding: 16px 24px;
+      box-shadow: 0 10px 24px rgba(106, 11, 120, 0.08);
+    }
+    .perk-highlight {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 212, 248, 0.96) 100%);
+      border: 3px solid #8e1b9e;
+    }
+    .perk-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #7b138e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #7b138e;
+    }
+    .perk-text {
+      font-size: 28px;
+      font-weight: 600;
+      color: #4a0754;
+      line-height: 1.2;
+    }
+    .perk-highlight .perk-text {
+      color: #6a0b78;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="offer" data-width="1080" data-height="1920">
+    <div class="safe-stage">
+      <div id="offer-pkg" class="clip" data-start="0" data-duration="2.3">
+        <div id="offer-pkg-inner" class="pkg-card-inner">
+          <div class="pkg-label">PAQUETE DE 4 SESIONES</div>
+          <div class="pkg-price" data-var-text="packagePrice">$35</div>
+        </div>
+      </div>
+
+      <div id="offer-single" class="clip" data-start="0.3" data-duration="2.0">
+        <div id="offer-single-inner" class="single-pill-inner">
+          <span class="single-label">Sesión individual</span>
+          <span class="single-price" data-var-text="singlePrice">$10</span>
+        </div>
+      </div>
+
+      <div class="perks-col">
+        <div id="perk-1" class="clip" data-start="0.2" data-duration="2.1">
+          <div class="perk-inner">
+            <div class="perk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <path d="M16 2v4M8 2v4M3 10h18" />
+              </svg>
+            </div>
+            <div class="perk-text">Úsalo cada semana o cada 15 días</div>
+          </div>
+        </div>
+
+        <div id="perk-2" class="clip" data-start="0.3" data-duration="2.0">
+          <div class="perk-inner">
+            <div class="perk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <div class="perk-text">Válido por 2 meses</div>
+          </div>
+        </div>
+
+        <div id="perk-3" class="clip" data-start="0.4" data-duration="1.9">
+          <div class="perk-inner">
+            <div class="perk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="8" r="3" />
+                <circle cx="16" cy="9" r="2.5" />
+                <path d="M3 19c0-3 2.7-5 6-5s6 2 6 5M15 14c2.4 0 5 1.5 5 4.5" />
+              </svg>
+            </div>
+            <div class="perk-text">Puedes compartirlo</div>
+          </div>
+        </div>
+
+        <div id="perk-4" class="clip" data-start="0.5" data-duration="1.8">
+          <div class="perk-inner perk-highlight">
+            <div class="perk-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2l2.6 5.4 6 .9-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.4 8.3l6-.9z" />
+              </svg>
+            </div>
+            <div class="perk-text">Solo 4 cupos disponibles</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#offer-pkg-inner",
+      { opacity: 0, scale: 0.86, filter: "blur(8px)" },
+      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" },
+      0.04,
+    );
+
+    tl.fromTo(
+      "#offer-single-inner",
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" },
+      0.32,
+    );
+
+    tl.fromTo(
+      "#perk-1 .perk-inner",
+      { opacity: 0, x: 40 },
+      { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" },
+      0.22,
+    );
+    tl.fromTo(
+      "#perk-2 .perk-inner",
+      { opacity: 0, x: 40 },
+      { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" },
+      0.32,
+    );
+    tl.fromTo(
+      "#perk-3 .perk-inner",
+      { opacity: 0, x: 40 },
+      { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" },
+      0.42,
+    );
+    tl.fromTo(
+      "#perk-4 .perk-inner",
+      { opacity: 0, x: 40 },
+      { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" },
+      0.52,
+    );
+
+    tl.to(
+      ["#offer-pkg", "#offer-single", "#perk-1", "#perk-2", "#perk-3", "#perk-4"],
+      { opacity: 0, duration: 0.2, ease: "power2.in" },
+      2.08,
+    );
+
+    window.__timelines["offer"] = tl;
+  </script>
+</template>
